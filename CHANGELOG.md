@@ -1,5 +1,10 @@
 # Historique
 
+## V0.2.1 — Correctif de déploiement GitHub Pages
+- Archive source sans dist ni HTML compilé.
+- Vérification automatique de l’entrée Vite avant compilation et restauration en cas de confusion avec le fichier généré.
+- Moteur et fonctionnalités de V0.2.0 inchangés.
+
 ## V0.2.0 — Refonte de l’atelier
 - Nouveau thème sombre, accents verts, disposition studio en trois zones et adaptation mobile.
 - Import groupé, glisser-déposer, collage JSON (y compris les blocs Markdown), validation préalable, contrôle des images requises.

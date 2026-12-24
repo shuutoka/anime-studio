@@ -1,4 +1,4 @@
-# Science & Découverte — Animation Studio V0.2.0
+# Science & Découverte — Animation Studio V0.2.1
 
 Atelier web d’animations pédagogiques pour la chaîne Science & Découverte. Il transforme des instructions JSON en scène Canvas 2D et produit une véritable vidéo MP4/H.264 (ou WebM/VP9) sans OBS, compte ni serveur de rendu. Tous les fichiers d’animation et les images restent sur votre appareil.
 
@@ -52,6 +52,8 @@ Le test crée des exports vidéo et captures dans `test-output/` (ignoré par Gi
 
 ## Déploiement GitHub Pages
 
+**Correctif V0.2.1 :** cette archive ne contient pas de dossier `dist/`. Il est généré uniquement par GitHub Actions. Le script de vérification inclus rétablit automatiquement le fichier HTML source si un ancien HTML compilé a été copié à la racine. Il ne modifie pas un fichier source valide.
+
 Copier les fichiers de l’archive Sources dans le dépôt `shuutoka/anime-studio`, en conservant les chemins et dossiers cachés. Ne pas copier `node_modules`. Le fichier existant `.github/workflows/deploy-plages.yml` est conservé sous son nom pour éviter un second workflow concurrent. Il exécute maintenant `npm test` puis `npm run build` avant publication de `dist`.
 
 Sur GitHub, utiliser **Settings → Pages → Build and deployment → GitHub Actions**. Pousser les modifications sur `main` (ou les tester d’abord dans une branche). Le chemin `base: './'` de Vite convient à `https://shuutoka.github.io/anime-studio/`.
@@ -66,7 +68,7 @@ Sur GitHub, utiliser **Settings → Pages → Build and deployment → GitHub Ac
 - Le studio ne sauvegarde pas automatiquement la session entre deux ouvertures : garder le JSON et les images d’origine. La chronologie est un outil de visualisation, pas un éditeur d’images clés.
 - La version est sans nouveau service distant ni nouvelle dépendance de production. Voir `DEPENDENCY-LICENSES.md` ; Mediabunny (MPL-2.0) est conservé sans modification de son code source.
 
-## Validation de la livraison
+## Validation de la V0.2.0 (moteur inchangé en V0.2.1)
 
 Base : branche `main` publique, commit `a2a4c1c` du dépôt renseigné. La refonte a été préparée dans une copie locale ; le dépôt distant n’a pas été modifié.
 

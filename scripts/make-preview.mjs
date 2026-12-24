@@ -1,0 +1,18 @@
+import { readFile, readdir, mkdir, writeFile, copyFile } from 'node:fs/promises';
+import path from 'node:path';
+const root = new URL('../', import.meta.url);
+const dist = new URL('dist/', root);
+const preview = new URL('preview/', root);
+await mkdir(preview, { recursive: true });
+let html = await readFile(new URL('index.html', dist), 'utf8');
+const assets = await readdir(new URL('assets/', dist));
+const js = assets.filter(x => x.endsWith('.js'));
+const css = assets.filter(x => x.endsWith('.css'));
+if (js.length !== 1 || css.length !== 1) throw new Error('Le mode autonome requiert un bundle JS et une feuille CSS uniques.');
+const script = await readFile(new URL(path.posix.join('assets', js[0]), dist), 'utf8');
+const style = await readFile(new URL(path.posix.join('assets', css[0]), dist), 'utf8');
+html = html.replace(/<script type="module" crossorigin src="[^"]+"><\/script>/, () => `<script type="module">\n${script.replace(/<\/script/gi, '<\\/script')}\n</script>`);
+html = html.replace(/<link rel="stylesheet" crossorigin href="[^"]+">/, () => `<style>\n${style}\n</style>`);
+await writeFile(new URL('Animation-Studio.html', preview), html);
+await copyFile(new URL('docs/format-json.md', root), new URL('format-json.md', preview));
+console.log('Prévisualisation autonome créée dans preview/Animation-Studio.html');
