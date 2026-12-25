@@ -3,3 +3,4 @@ preview/
 test-output/
 *.tsbuildinfo
 .DS_Store
+dist/
